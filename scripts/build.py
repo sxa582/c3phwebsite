@@ -6,12 +6,13 @@ from urllib.parse import quote
 import json
 import shutil
 import sys
-from atlas_design import render_home, build_visual_assets
+from atlas_design import build_visual_assets
 from funding_page import render_funding
+from mockup_design import render_home, adapt_body
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = json.loads((ROOT / 'content/site.json').read_text())
-BASE = 'https://sxa582.github.io/c3phwebsite/'
+DATA = json.loads((ROOT / 'content/site.json').read_text(encoding="utf-8"))
+BASE = 'https://c3ph.online/'
 EMAIL = 'c3phteam@houstonmethodist.org'
 
 def e(value): return esc(str(value), quote=True)
@@ -27,11 +28,12 @@ def cta():
 
 NAV = [('index.html','Home'),('focus-areas.html','Research'),('projects.html','Projects'),('publications.html','Publications'),('funding.html','Funding'),('team.html','Team'),('resources.html','Resources'),('news.html','News')]
 def page(path, title, description, body):
+    body = adapt_body(path, body, DATA, link)
     nav = ''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url or (path.startswith('project-') and url=='projects.html') else '')+f'>{label}</a>' for url,label in NAV)
     canonical = BASE + path
     markup = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | C3PH</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#09233d"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="C3PH"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="{BASE}assets/social-card.png"><link rel="icon" href="assets/c3ph-heart-orange.png" type="image/png"><link rel="apple-touch-icon" href="assets/c3ph-heart-orange.png"><link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/atlas.css"><script src="assets/site.js" defer></script><script src="assets/atlas.js" defer></script><script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'ResearchOrganization','name':'Center for Cardiovascular Computational and Precision Health','alternateName':'C3PH','url':BASE,'email':EMAIL,'parentOrganization':{'@type':'Organization','name':'Houston Methodist DeBakey Heart & Vascular Center'}},ensure_ascii=False)}</script></head>
-<body class="page-{path.removesuffix('.html')}"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav-shell"><a class="brand" href="index.html" aria-label="C3PH home"><span class="brand-identity"><img class="brand-symbol" src="assets/c3ph-heart-orange.png" width="1254" height="1254" alt="" decoding="async"><span class="wordmark">C<span class="wordmark-three">3</span>PH</span></span><span class="institution-mark">HOUSTON METHODIST<br><span>DeBakey Heart &amp; Vascular Center</span></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="nav-links" id="site-nav" aria-label="Main navigation">{nav}<a class="nav-cta" href="collaborations.html"{ ' aria-current="page"' if path=='collaborations.html' else ''}>Collaborate {arrow()}</a></nav></div></header><noscript><style>@media(max-width:960px){{.nav-links{{display:flex;position:static;box-shadow:none;max-height:none}}.nav-shell{{flex-wrap:wrap}}.menu-button{{display:none}}}}</style></noscript>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | C3PH</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#142329"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="C3PH"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE}assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(description)}"><meta name="twitter:image" content="{BASE}assets/social-card.png"><link rel="icon" href="assets/c3ph-heart-orange.png" type="image/png"><link rel="apple-touch-icon" href="assets/c3ph-heart-orange.png"><link rel="preload" href="assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/atlas.css"><link rel="stylesheet" href="assets/mockup.css"><script src="assets/site.js" defer></script><script src="assets/atlas.js" defer></script><script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'ResearchOrganization','name':'Center for Cardiovascular Computational and Precision Health','alternateName':'C3PH','url':BASE,'email':EMAIL,'parentOrganization':{'@type':'Organization','name':'Houston Methodist DeBakey Heart & Vascular Center'}},ensure_ascii=False)}</script></head>
+<body class="page-{path.removesuffix('.html')}"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav-shell"><a class="brand" href="index.html" aria-label="C3PH home"><span class="brand-identity"><img class="brand-symbol" src="assets/c3ph-heart-orange.png" width="1254" height="1254" alt="" decoding="async"><span class="wordmark">C<span class="wordmark-three">3</span>PH</span></span><span class="institution-mark">HOUSTON METHODIST<br><span>DeBakey Heart &amp; Vascular Center</span></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="nav-links" id="site-nav" aria-label="Main navigation">{nav}<a class="nav-cta" href="collaborations.html"{ ' aria-current="page"' if path=='collaborations.html' else ''}>Collaborate {arrow()}</a></nav></div></header><noscript><style>@media(min-width:0px){{.nav-links{{display:flex;position:static;box-shadow:none;max-height:none}}.nav-shell{{flex-wrap:wrap}}.menu-button{{display:none}}}}</style></noscript>
 <main id="main">{body}</main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html" aria-label="C3PH home"><span class="brand-identity"><img class="brand-symbol" src="assets/c3ph-heart-orange.png" width="1254" height="1254" alt="" decoding="async"><span class="wordmark">C<span class="wordmark-three">3</span>PH</span></span></a><p>Center for Cardiovascular Computational and Precision Health<br>Houston Methodist DeBakey Heart &amp; Vascular Center<br>Houston, Texas</p></div><div class="footer-links"><h3>Discover</h3><a href="focus-areas.html">Research programs</a><a href="projects.html">Project portfolio</a><a href="publications.html">Selected publications</a><a href="funding.html">Research funding</a><a href="patents.html">Patents &amp; translation</a><a href="resources.html#ecosystem">Data ecosystem</a></div><div class="footer-links"><h3>Connect</h3><a href="team.html">Meet our team</a><a href="collaborations.html">Research collaborations</a><a href="collaborations.html#training">Training inquiries</a><a href="news.html">Research highlights</a><a href="mailto:{EMAIL}">{EMAIL}</a></div></div><div class="footer-bottom"><span>© <span data-current-year>2026</span> C3PH. All rights reserved.</span><span>Computational discovery for precision cardiovascular health.</span></div></div></footer></body></html>'''
     (ROOT / path).write_text(markup.replace("><", ">\n<")+"\n")
@@ -131,13 +133,18 @@ def assets():
     (dest/'discovery.svg').write_text(discovery)
 
 def funding():
-    data = json.loads((ROOT / 'content/funding.json').read_text())
+    data = json.loads((ROOT / 'content/funding.json').read_text(encoding="utf-8"))
     page('funding.html', 'Research funding', 'Explore selected NIH and PCORI research support involving C3PH investigators Sadeer Al-Kindi and Khurram Nasir, with award records and source links.', render_funding(data, link))
 
 
 def build():
     assets()
     build_visual_assets(ROOT)
+    for name in ("atlas-heart", "ecg", "ct", "retina", "environment", "ehr"):
+        art = ROOT / "assets" / (name + ".svg")
+        text = art.read_text(encoding="utf-8")
+        for old,new in {"#e9815c":"#2494ba", "#e88c69":"#2494ba", "#e4e1d7":"#edf5f8", "#36413f":"#142329"}.items(): text=text.replace(old,new)
+        art.write_text(text)
     home();team();publications();projects();focus();collaborations();resources();news();patents();funding()
     paths=['index.html','focus-areas.html','projects.html','publications.html','funding.html','team.html','resources.html','news.html','collaborations.html','patents.html']+['project-'+p['id']+'.html' for p in PROJECTS]
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in paths)+'</urlset>')

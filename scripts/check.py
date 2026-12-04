@@ -7,14 +7,14 @@ from collections import Counter
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://sxa582.github.io/c3phwebsite/'
+BASE = 'https://c3ph.online/'
 
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(); self.tags=[]; self.feed(text)
     def handle_starttag(self, tag, attrs): self.tags.append((tag,dict(attrs)))
 
-pages={path.name:Page(path.read_text()) for path in ROOT.glob('*.html')}
+pages={path.name:Page(path.read_text(encoding="utf-8")) for path in ROOT.glob('*.html')}
 errors=[]; refs=0
 for name,p in pages.items():
     ids=[attrs['id'] for _,attrs in p.tags if 'id' in attrs]
@@ -42,7 +42,7 @@ for name,p in pages.items():
                 targets={a.get('id') for _,a in pages[target].tags}
                 if unquote(u.fragment) not in targets: errors.append(f'{name}: missing fragment {target}#{u.fragment}')
         if tag=='img' and attrs.get('src','').endswith('.gif'): errors.append(f'{name}: heavyweight GIF still referenced')
-data=json.loads((ROOT/'content/site.json').read_text())
+data=json.loads((ROOT/'content/site.json').read_text(encoding="utf-8"))
 if len(data['team'])!=16: errors.append('Expected 16 preserved team profiles')
 if len(data['publications'])!=15: errors.append('Expected 15 preserved publications')
 if len(data['patents'])!=8 or not all(p.get('record') for p in data['patents']): errors.append('Expected eight linked patent records')

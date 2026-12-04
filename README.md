@@ -44,3 +44,9 @@ The orange variant was made with the built-in image generation editor. Edit brie
 ## Funding portfolio
 
 Edit `content/funding.json` for the selected awards involving Sadeer Al-Kindi and Khurram Nasir. `scripts/funding_page.py` renders the Funding page. NIH annual records are grouped by core award and subproject, with recipient institution, investigator roles, project periods, annual record amounts, and original RePORTER links retained. The ACHIEVE entry is shown as earlier award records. Pressure Check is sourced to the PCORI award page and the study’s Houston team; its budget is labeled as the full multisite study budget. No aggregate total or C3PH allocation is inferred from institutional award amounts. Public sources were checked on October 22, 2026.
+
+## Supplied C3PH mockup design
+
+The current design follows the supplied Home, Research, Team, Resources, News, Collaborate, and six study mockups. `scripts/mockup_design.py` supplies the homepage, research overview, publication rows, and section navigation; `assets/mockup.css` applies the cyan, charcoal, gray, and grayscale visual system. Existing URLs, team biographies, publication search, awards, patent sources, and contact pathways are preserved. Mockup placeholders for additional team members, alumni, media coverage, and social accounts are omitted until confirmed content is available. Featured publication cards use existing study art and real research links. The cardiac artwork is conceptual.
+
+On Windows, run `python -X utf8 scripts/build.py` and `python -X utf8 scripts/check.py` to preserve UTF-8 punctuation.

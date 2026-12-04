@@ -65,6 +65,6 @@ def build_visual_assets(root):
     # Reuse the established schematic drawings in the new, restrained palette.
     for name in ('ecg','ct','retina','ehr','environment'):
         path=dest/(name+'.svg')
-        s=path.read_text()
+        s=path.read_text(encoding="utf-8")
         for old,new in {'#21747a':'#24312e','#0b2a45':'#142329','#0c2d48':'#142329','#71d6bd':'#e88c69','#70d8bb':'#e88c69','#9ec7c6':'#d1d2c6','#8bd8c3':'#e88c69','#195b6b':'#344740','#193d55':'#293b3b','#143c52':'#293b3b','#c3e4d2':'#e88c69','#418391':'#76857c','#4a8c98':'#566b62','#9bb2c2':'#a2aca2','#89a7b6':'#b7bbb0','#82b7d0':'#a4b3a7','#88bed1':'#a4b3a7','#577f93':'#52685c','#466d82':'#52685c'}.items(): s=s.replace(old,new)
         path.write_text(s)

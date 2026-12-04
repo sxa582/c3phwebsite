@@ -5,14 +5,17 @@
   const closeMenu = (returnFocus = false) => {
     nav.classList.remove('open');
     menu.setAttribute('aria-expanded', 'false');
-    menu.textContent = 'Menu';
+    menu.setAttribute('aria-label', 'Open navigation');
     if (returnFocus) menu.focus();
   };
+  menu.textContent = '';
+  menu.setAttribute('aria-label', 'Open navigation');
   menu.addEventListener('click', () => {
     const expanded = menu.getAttribute('aria-expanded') !== 'true';
     nav.classList.toggle('open', expanded);
     menu.setAttribute('aria-expanded', String(expanded));
-    menu.textContent = expanded ? 'Close' : 'Menu';
+    menu.textContent = expanded ? 'Close' : '';
+    menu.setAttribute('aria-label', expanded ? 'Close navigation' : 'Open navigation');
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu(true);
