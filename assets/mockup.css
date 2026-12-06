@@ -25,3 +25,21 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
 
 :root{--accent:#2494ba;--dark:#142329;--white:#f5f8f9}
 .breadcrumbs{display:none}.page-collaborations .page-hero .mock-page-title{max-width:900px}.page-team .page-hero .lead{margin-top:30px}.site-header .wordmark-three{transform:none}.site-header .brand-symbol{width:36px;height:36px}.site-footer .wordmark-three{transform:none}.funding-hero,.funding-notes,.funding-next{background:#e4e4e4}.funding-portfolio{background:var(--paper)}
+
+/* Persistent page navigation, shared by every generated page. */
+.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid #dce5e9}
+.site-header .nav-shell{min-height:76px;gap:28px}
+.site-header .menu-button{display:none}
+.site-header .nav-links,.site-header .nav-links.open{display:flex;position:static;flex:1;justify-content:flex-end;align-items:center;flex-direction:row;flex-wrap:nowrap;gap:6px;width:auto;max-height:none;overflow:visible;padding:0;border:0;box-shadow:none;background:transparent;font-size:14px;letter-spacing:0}
+.site-header .nav-links>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;border:1px solid transparent;border-radius:3px;font-weight:600;line-height:1.3;white-space:nowrap;color:var(--ink);text-decoration:none;box-shadow:none}
+.site-header .nav-links>a:hover{background:#edf5f8;color:#075f7d;border-color:#bedce7}
+.site-header .nav-links>a[aria-current=page]{background:#e1f1f7;color:#075f7d;border-color:#a3cedf;box-shadow:inset 0 -2px #2494ba}
+.site-header .nav-links .nav-cta{background:#2494ba;color:#fff;border-color:#2494ba;margin:0}
+.site-header .nav-links .nav-cta:hover,.site-header .nav-links .nav-cta[aria-current=page]{background:#087fa6;color:#fff;border-color:#087fa6}
+@media(max-width:1100px){
+ .site-header .nav-shell{flex-wrap:wrap;gap:8px;padding:12px 0 0}
+ .site-header .nav-links,.site-header .nav-links.open{flex:0 0 100%;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;padding:0 0 12px;scroll-padding-inline:4px;scrollbar-width:thin;scrollbar-color:#8bb6c6 transparent}
+ .site-header .nav-links>a{flex-shrink:0;padding:10px 12px}
+ html{scroll-padding-top:140px}
+}
+
