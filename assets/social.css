@@ -1,0 +1,14 @@
+.social-updates{background:#e8f1f4}
+.social-updates-grid{display:grid;grid-template-columns:1fr 1fr;gap:85px;align-items:start}
+.social-updates h2{max-width:580px}
+.social-updates-copy p{max-width:470px;margin:28px 0}
+.social-updates-copy .button{margin-top:10px}
+.social-feed{min-width:0;background:#fff;border:1px solid #b9d4df;padding:22px}
+.social-feed-header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:18px;border-bottom:1px solid #dce5e9;font-size:18px;font-weight:600}
+.social-feed-header a{color:var(--teal);text-decoration:underline}
+.social-feed-host{min-height:90px;margin-top:16px;overflow:hidden}
+.social-feed-host iframe{max-width:100%}
+.social-feed-host>a{display:block;padding:26px 0;color:var(--teal);text-decoration:underline}
+.social-feed-note{font-size:14px!important;line-height:1.6;margin:18px 0 0;color:var(--muted)}
+.social-feed-note a{color:var(--teal);text-decoration:underline}
+@media(max-width:700px){.social-updates-grid{grid-template-columns:1fr;gap:35px}.social-feed{padding:18px}.social-feed-header{font-size:16px}}
