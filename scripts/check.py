@@ -55,9 +55,9 @@ publication_page=pages['publications.html']
 rendered=[a for tag,a in publication_page.tags if tag=='article' and a.get('class')=='pub-card']
 if len(rendered)!=len(records): errors.append('Rendered bibliography count differs from PubMed snapshot')
 for year in range(2023,int(snapshot['through'][:4])+1):
-    for key in ('al-kindi','nasir',''):
-        expected=sum(p['year']==year and (not key or key in p['investigators']) for p in records)
-        buttons=[a for tag,a in publication_page.tags if tag=='button' and a.get('data-chart-year')==str(year) and a.get('data-chart-investigator')==key]
+    for key in ('team',):
+        expected=sum(p['year']==year  for p in records)
+        buttons=[a for tag,a in publication_page.tags if tag=='button' and a.get('data-chart-year')==str(year) ]
         if len(buttons)!=1 or not buttons[0].get('aria-label','').endswith(': '+str(expected)): errors.append(f'Incorrect chart count: {year} / {key}')
 if len(data['patents'])!=8 or not all(p.get('record') for p in data['patents']): errors.append('Expected eight linked patent records')
 for name in ('site.css','site.js','discovery.svg','social-card.png','c3ph-heart-orange.png'):

@@ -33,7 +33,6 @@
   const filters = document.querySelector('#publication-filters');
   if (!filters) return;
   const search = document.querySelector('#publication-search');
-  const investigator = document.querySelector('#publication-investigator');
   const year = document.querySelector('#publication-year');
   const cards = [...document.querySelectorAll('.pub-card')];
   const count = document.querySelector('#publication-count');
@@ -46,14 +45,13 @@
   let page = 1;
   const params = new URLSearchParams(location.search);
   search.value = params.get('q') || '';
-  if ([...investigator.options].some(o => o.value === params.get('investigator'))) investigator.value = params.get('investigator');
   if ([...year.options].some(o => o.value === params.get('year'))) year.value = params.get('year');
   const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const searchable = new Map(cards.map(card => [card, normalize(card.dataset.search)]));
   function filter(resetPage = true, updateUrl = true) {
     if (resetPage) page = 1;
     const words = normalize(search.value).split(/\s+/).filter(Boolean);
-    const matches = cards.filter(card => (!investigator.value || card.dataset.investigators.split(' ').includes(investigator.value)) && (!year.value || card.dataset.year === year.value) && words.every(word => searchable.get(card).includes(word)));
+    const matches = cards.filter(card => (!year.value || card.dataset.year === year.value) && words.every(word => searchable.get(card).includes(word)));
     const pages = Math.max(1, Math.ceil(matches.length / pageSize));
     page = Math.min(page, pages);
     cards.forEach(card => { card.hidden = true; });
@@ -67,18 +65,16 @@
     if (updateUrl) {
       const query = new URLSearchParams();
       if (search.value.trim()) query.set('q', search.value.trim());
-      if (investigator.value) query.set('investigator', investigator.value);
       if (year.value) query.set('year', year.value);
       history.replaceState(null, '', location.pathname + (query.size ? '?' + query : '') + location.hash);
     }
   }
   filters.addEventListener('submit', event => event.preventDefault());
   search.addEventListener('input', () => filter());
-  investigator.addEventListener('change', () => filter());
   year.addEventListener('change', () => filter());
   filters.addEventListener('reset', event => {
     event.preventDefault();
-    search.value = ''; investigator.value = ''; year.value = '';
+    search.value = ''; year.value = '';
     filter(); search.focus();
   });
   const changePage = delta => {
@@ -91,7 +87,6 @@
   document.querySelectorAll('[data-chart-year]').forEach(button => {
     button.addEventListener('click', () => {
       year.value = button.dataset.chartYear;
-      investigator.value = button.dataset.chartInvestigator;
       search.value = ''; filter();
       filters.scrollIntoView({block:'center',behavior:'instant'});
       year.focus({preventScroll:true});

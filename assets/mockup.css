@@ -47,3 +47,7 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
  .site-header .nav-links>a{flex-shrink:0;padding:10px 12px}
  html{scroll-padding-top:140px}
 }
+
+/* One deduplicated team series. */
+.publication-bar.team{--series:#168ab1;width:60%;max-width:100px}.publication-filter-form{grid-template-columns:2fr 1fr auto}
+@media(max-width:650px){.publication-filter-form{grid-template-columns:1fr 1fr}.publication-filter-form .field:first-child{grid-column:1/-1}.publication-filter-form .filter-reset{grid-column:auto}}
