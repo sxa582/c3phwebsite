@@ -33,42 +33,69 @@
   const filters = document.querySelector('#publication-filters');
   if (!filters) return;
   const search = document.querySelector('#publication-search');
-  const topic = document.querySelector('#publication-topic');
+  const investigator = document.querySelector('#publication-investigator');
   const year = document.querySelector('#publication-year');
   const cards = [...document.querySelectorAll('.pub-card')];
   const count = document.querySelector('#publication-count');
   const empty = document.querySelector('#publication-empty');
+  const pager = document.querySelector('.publication-pagination');
+  const prev = document.querySelector('#publication-prev');
+  const next = document.querySelector('#publication-next');
+  const pageLabel = document.querySelector('#publication-page');
+  const pageSize = 25;
+  let page = 1;
   const params = new URLSearchParams(location.search);
   search.value = params.get('q') || '';
-  if ([...topic.options].some(option => option.value === params.get('topic'))) topic.value = params.get('topic');
-  if ([...year.options].some(option => option.value === params.get('year'))) year.value = params.get('year');
+  if ([...investigator.options].some(o => o.value === params.get('investigator'))) investigator.value = params.get('investigator');
+  if ([...year.options].some(o => o.value === params.get('year'))) year.value = params.get('year');
   const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  function filter(updateUrl = true) {
+  const searchable = new Map(cards.map(card => [card, normalize(card.dataset.search)]));
+  function filter(resetPage = true, updateUrl = true) {
+    if (resetPage) page = 1;
     const words = normalize(search.value).split(/\s+/).filter(Boolean);
-    let visible = 0;
-    cards.forEach(card => {
-      const matches = (!topic.value || card.dataset.topic === topic.value) && (!year.value || card.dataset.year === year.value) && words.every(word => normalize(card.textContent).includes(word));
-      card.hidden = !matches;
-      if (matches) visible++;
-    });
-    count.textContent = `${visible} of ${cards.length} selected publications`;
-    empty.hidden = visible !== 0;
+    const matches = cards.filter(card => (!investigator.value || card.dataset.investigators.split(' ').includes(investigator.value)) && (!year.value || card.dataset.year === year.value) && words.every(word => searchable.get(card).includes(word)));
+    const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+    page = Math.min(page, pages);
+    cards.forEach(card => { card.hidden = true; });
+    matches.slice((page - 1) * pageSize, page * pageSize).forEach(card => { card.hidden = false; });
+    count.textContent = matches.length ? `${matches.length} matching publications · Showing ${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, matches.length)}` : '0 matching publications';
+    empty.hidden = matches.length !== 0;
+    pager.hidden = matches.length <= pageSize;
+    prev.disabled = page === 1;
+    next.disabled = page === pages;
+    pageLabel.textContent = `Page ${page} of ${pages}`;
     if (updateUrl) {
-      const next = new URLSearchParams();
-      if (search.value.trim()) next.set('q', search.value.trim());
-      if (topic.value) next.set('topic', topic.value);
-      if (year.value) next.set('year', year.value);
-      const query = next.toString();
-      history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+      const query = new URLSearchParams();
+      if (search.value.trim()) query.set('q', search.value.trim());
+      if (investigator.value) query.set('investigator', investigator.value);
+      if (year.value) query.set('year', year.value);
+      history.replaceState(null, '', location.pathname + (query.size ? '?' + query : '') + location.hash);
     }
   }
   filters.addEventListener('submit', event => event.preventDefault());
   search.addEventListener('input', () => filter());
-  topic.addEventListener('change', () => filter());
+  investigator.addEventListener('change', () => filter());
   year.addEventListener('change', () => filter());
-  filters.addEventListener('reset', () => {
-    search.value = ''; topic.value = ''; year.value = '';
+  filters.addEventListener('reset', event => {
+    event.preventDefault();
+    search.value = ''; investigator.value = ''; year.value = '';
     filter(); search.focus();
   });
-  filter(false);
+  const changePage = delta => {
+    page += delta; filter(false);
+    count.scrollIntoView({block:'center',behavior:'instant'});
+    count.tabIndex = -1; count.focus({preventScroll:true});
+  };
+  prev.addEventListener('click', () => changePage(-1));
+  next.addEventListener('click', () => changePage(1));
+  document.querySelectorAll('[data-chart-year]').forEach(button => {
+    button.addEventListener('click', () => {
+      year.value = button.dataset.chartYear;
+      investigator.value = button.dataset.chartInvestigator;
+      search.value = ''; filter();
+      filters.scrollIntoView({block:'center',behavior:'instant'});
+      year.focus({preventScroll:true});
+    });
+  });
+  filter(true, false);
 })();

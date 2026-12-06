@@ -45,6 +45,20 @@ for name,p in pages.items():
 data=json.loads((ROOT/'content/site.json').read_text(encoding="utf-8"))
 if len(data['team'])!=16: errors.append('Expected 16 preserved team profiles')
 if len(data['publications'])!=15: errors.append('Expected 15 preserved publications')
+snapshot=json.loads((ROOT/'content/pubmed.json').read_text(encoding='utf-8'))
+records=snapshot['publications']
+pmids=[p['pmid'] for p in records]
+if len(pmids)!=len(set(pmids)): errors.append('PubMed bibliography has duplicate PMIDs')
+if not all(snapshot['start'] <= p['date'] <= snapshot['through'] and p['year']==int(p['date'][:4]) for p in records): errors.append('PubMed date range or year mismatch')
+if not all(p['investigators'] and set(p['investigators']) <= {'al-kindi','nasir'} for p in records): errors.append('PubMed investigator mismatch')
+publication_page=pages['publications.html']
+rendered=[a for tag,a in publication_page.tags if tag=='article' and a.get('class')=='pub-card']
+if len(rendered)!=len(records): errors.append('Rendered bibliography count differs from PubMed snapshot')
+for year in range(2023,int(snapshot['through'][:4])+1):
+    for key in ('al-kindi','nasir',''):
+        expected=sum(p['year']==year and (not key or key in p['investigators']) for p in records)
+        buttons=[a for tag,a in publication_page.tags if tag=='button' and a.get('data-chart-year')==str(year) and a.get('data-chart-investigator')==key]
+        if len(buttons)!=1 or not buttons[0].get('aria-label','').endswith(': '+str(expected)): errors.append(f'Incorrect chart count: {year} / {key}')
 if len(data['patents'])!=8 or not all(p.get('record') for p in data['patents']): errors.append('Expected eight linked patent records')
 for name in ('site.css','site.js','discovery.svg','social-card.png','c3ph-heart-orange.png'):
     if not (ROOT/'assets'/name).is_file(): errors.append(f'Missing shared asset {name}')
