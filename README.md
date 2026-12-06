@@ -43,7 +43,7 @@ The orange variant was made with the built-in image generation editor. Edit brie
 
 ## Funding portfolio
 
-Edit `content/funding.json` for the selected awards involving Sadeer Al-Kindi and Khurram Nasir. `scripts/funding_page.py` renders the Funding page. NIH annual records are grouped by core award and subproject, with recipient institution, investigator roles, project periods, annual record amounts, and original RePORTER links retained. The ACHIEVE entry is shown as earlier award records. Pressure Check is sourced to the PCORI award page and the study’s Houston team; its budget is labeled as the full multisite study budget. No aggregate total or C3PH allocation is inferred from institutional award amounts. Public sources were checked on October 22, 2026.
+Edit `content/funding.json` for the selected awards involving Sadeer Al-Kindi and Khurram Nasir. `scripts/funding_page.py` renders the Funding page. NIH annual records are grouped by core award and subproject, with recipient institution, investigator roles, project periods, and original RePORTER links retained. Pressure Check is sourced to the PCORI award page and the study’s Houston team; no funding amounts are displayed. The ACHIEVE Investigator Development Core entry is excluded. Public sources were checked on October 22, 2026.
 
 ## Supplied C3PH mockup design
 

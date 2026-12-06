@@ -28,14 +28,12 @@
           "application_id": 11247546,
           "fiscal_year": 2026,
           "project_number": "5R01HL173186-02",
-          "amount": 692323,
           "url": "https://reporter.nih.gov/project-details/11247546"
         },
         {
           "application_id": 11049497,
           "fiscal_year": 2025,
           "project_number": "1R01HL173186-01A1",
-          "amount": 742395,
           "url": "https://reporter.nih.gov/project-details/11049497"
         }
       ]
@@ -68,7 +66,6 @@
           "application_id": 11289592,
           "fiscal_year": 2026,
           "project_number": "1R01HL184157-01",
-          "amount": 1573126,
           "url": "https://reporter.nih.gov/project-details/11289592"
         }
       ]
@@ -101,7 +98,6 @@
           "application_id": 11455533,
           "fiscal_year": 2026,
           "project_number": "1R01HL189500-01A1",
-          "amount": 788336,
           "url": "https://reporter.nih.gov/project-details/11455533"
         }
       ]
@@ -135,53 +131,7 @@
           "application_id": 11367588,
           "fiscal_year": 2026,
           "project_number": "1RF1NS145403-01A1",
-          "amount": 1884854,
           "url": "https://reporter.nih.gov/project-details/11367588"
-        }
-      ]
-    },
-    {
-      "id": "p50md017351-8207",
-      "group": "al-kindi",
-      "funder": "NIH / NIMHD",
-      "mechanism": "P50",
-      "core_project_number": "P50MD017351",
-      "subproject_id": "8207",
-      "headline": "ACHIEVE Investigator Development Core",
-      "title": "ACHIEVE Investigator Development Core",
-      "summary": "Supporting early-stage investigators through mentorship, pilot research, and career development in chronic disease prevention and health disparities.",
-      "center_investigator": "Sadeer Al-Kindi",
-      "role": "Assistant Director, Investigator Development Core",
-      "principal_investigators": [
-        "M. Safwan Badr"
-      ],
-      "contact_pi": "M. Safwan Badr",
-      "recipient": "Wayne State University",
-      "period_start": "2021-09-24",
-      "period_end": "2026-06-30",
-      "url": "https://reporter.nih.gov/project-details/10662509",
-      "earlier_award": true,
-      "annual_records": [
-        {
-          "application_id": 10662509,
-          "fiscal_year": 2023,
-          "project_number": "5P50MD017351-03",
-          "amount": 84280,
-          "url": "https://reporter.nih.gov/project-details/10662509"
-        },
-        {
-          "application_id": 10494189,
-          "fiscal_year": 2022,
-          "project_number": "5P50MD017351-02",
-          "amount": 816896,
-          "url": "https://reporter.nih.gov/project-details/10494189"
-        },
-        {
-          "application_id": 10437394,
-          "fiscal_year": 2021,
-          "project_number": "1P50MD017351-01",
-          "amount": 97780,
-          "url": "https://reporter.nih.gov/project-details/10437394"
         }
       ]
     },
@@ -212,28 +162,24 @@
           "application_id": 11300968,
           "fiscal_year": 2026,
           "project_number": "5R01HL163535-04",
-          "amount": 733191,
           "url": "https://reporter.nih.gov/project-details/11300968"
         },
         {
           "application_id": 11023079,
           "fiscal_year": 2025,
           "project_number": "5R01HL163535-03",
-          "amount": 748155,
           "url": "https://reporter.nih.gov/project-details/11023079"
         },
         {
           "application_id": 10820465,
           "fiscal_year": 2024,
           "project_number": "5R01HL163535-02",
-          "amount": 736357,
           "url": "https://reporter.nih.gov/project-details/10820465"
         },
         {
           "application_id": 10653634,
           "fiscal_year": 2023,
           "project_number": "1R01HL163535-01A1",
-          "amount": 765547,
           "url": "https://reporter.nih.gov/project-details/10653634"
         }
       ]
@@ -265,35 +211,30 @@
           "application_id": 11181612,
           "fiscal_year": 2025,
           "project_number": "5R01HL158976-05",
-          "amount": 861329,
           "url": "https://reporter.nih.gov/project-details/11181612"
         },
         {
           "application_id": 10902048,
           "fiscal_year": 2024,
           "project_number": "5R01HL158976-04",
-          "amount": 845239,
           "url": "https://reporter.nih.gov/project-details/10902048"
         },
         {
           "application_id": 10666488,
           "fiscal_year": 2023,
           "project_number": "5R01HL158976-03",
-          "amount": 871457,
           "url": "https://reporter.nih.gov/project-details/10666488"
         },
         {
           "application_id": 10471434,
           "fiscal_year": 2022,
           "project_number": "5R01HL158976-02",
-          "amount": 896650,
           "url": "https://reporter.nih.gov/project-details/10471434"
         },
         {
           "application_id": 10279056,
           "fiscal_year": 2021,
           "project_number": "1R01HL158976-01",
-          "amount": 969488,
           "url": "https://reporter.nih.gov/project-details/10279056"
         }
       ]
@@ -323,7 +264,6 @@
         "Rafael Perez-Escamilla"
       ],
       "period_display": "Awarded 2023 · Project end 2029",
-      "study_budget": 19471922,
       "study_url": "https://www.pressurecheck.org/houston"
     }
   ]
